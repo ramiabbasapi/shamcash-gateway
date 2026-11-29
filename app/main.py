@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 s = Settings()
-app = FastAPI(title=s.app_name, version="1.0.0", description="Multi-project ShamCash wallet gateway")
+app = FastAPI(title=s.app_name, version="1.1.0", description="Multi-project ShamCash wallet gateway")
 origins = [x.strip() for x in s.cors_origins.split(",") if x.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=origins or ["*"], allow_credentials=False, allow_methods=["*"], allow_headers=["*"])
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
