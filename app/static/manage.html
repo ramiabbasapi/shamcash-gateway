@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>الاشتراك وWebhooks — ShamFlow Gateway</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <main class="content sandbox-page">
+    <header class="page-head">
+      <div><h1>الاشتراك وWebhooks والإدارة</h1><p>إدارة الخدمة وإشعارات المشاريع من هنا.</p></div>
+      <div class="row-btns">
+        <button class="btn" type="button" id="manage-theme">الوضع الداكن</button>
+        <button class="btn" type="button" id="manage-language">English</button>
+        <a class="btn" href="/">العودة للوحة الرئيسية</a>
+      </div>
+    </header>
+    <div id="manage-status" class="form-error" role="status" aria-live="polite"></div>
+    <section class="grid g2">
+      <article class="card">
+        <div class="hd"><h2>الاشتراك</h2></div>
+        <div class="bd"><div id="subscription"></div><div id="usage"></div></div>
+      </article>
+      <article class="card">
+        <div class="hd"><h2>Webhooks للمشروع</h2></div>
+        <div class="bd">
+          <div class="field"><label for="project-list">اختر مشروعاً</label><select class="input" id="project-list"></select></div>
+          <form id="webhook-url">
+            <div class="field"><label for="webhook-url-value">رابط HTTPS</label><input id="webhook-url-value" class="input ltr" name="webhook_url" type="url" required></div>
+            <button class="btn" type="submit">حفظ الرابط</button>
+          </form>
+          <fieldset class="field"><legend>الأحداث</legend><div class="checks" id="event-options"></div><button class="btn sm" type="button" id="save-events">حفظ الأحداث</button></fieldset>
+          <div class="actions-row">
+            <button class="btn" type="button" id="rotate-secret">إنشاء/تدوير السر</button>
+            <button class="btn" type="button" id="test-webhook">إرسال اختبار</button>
+          </div>
+          <div id="secret" class="alert warn" hidden></div>
+          <div id="deliveries"></div>
+        </div>
+      </article>
+    </section>
+    <section id="admin-panel" class="card" hidden>
+      <div class="hd"><h2>لوحة الإدارة</h2><button class="btn sm" type="button" id="reload-admin">تحديث</button></div>
+      <div class="bd">
+        <div class="grid g3">
+          <div class="field"><label for="admin-user-id">معرّف المستخدم</label><input id="admin-user-id" class="input ltr" autocomplete="off"></div>
+          <div class="field"><label for="admin-status">حالة الحساب</label><select id="admin-status" class="input"><option value="suspended">إيقاف</option><option value="active">تفعيل</option><option value="closed">إغلاق</option></select></div>
+          <button class="btn danger" type="button" id="save-user-status">تحديث حالة الحساب</button>
+        </div>
+        <hr class="sep">
+        <div class="grid g3">
+          <div class="field"><label for="grant-action">الإجراء</label><select id="grant-action" class="input"><option value="activate">منح اشتراك</option><option value="trial">منح فترة تجريبية</option><option value="extend">تمديد</option><option value="suspend">تعليق</option><option value="cancel">إلغاء</option><option value="expire">إنهاء</option></select></div>
+          <div class="field"><label for="grant-months">الأشهر</label><input id="grant-months" class="input ltr" type="number" min="0" max="36" value="1"></div>
+          <div class="field"><label for="grant-note">ملاحظة إدارية</label><input id="grant-note" class="input" maxlength="300"></div>
+        </div>
+        <button class="btn primary" type="button" id="grant-subscription">تطبيق الاشتراك</button>
+        <button class="btn" type="button" id="subscription-history">سجل الاشتراك والدفعات</button>
+        <div id="subscription-history-output"></div>
+        <hr class="sep">
+        <div class="grid g3">
+          <div class="field"><label for="payment-amount">المبلغ بالسنت</label><input id="payment-amount" class="input ltr" type="number" min="0" max="10000000"></div>
+          <div class="field"><label for="payment-months">أشهر الاشتراك</label><input id="payment-months" class="input ltr" type="number" min="1" max="36" value="1"></div>
+          <div class="field"><label for="payment-reference">مرجع الدفع اليدوي</label><input id="payment-reference" class="input ltr" minlength="3" maxlength="120"></div>
+        </div>
+        <button class="btn primary" type="button" id="record-payment">تسجيل دفعة يدوية</button>
+        <div class="grid g2">
+          <div><h3>المزوّدون</h3><div id="provider-status"></div></div>
+          <div><h3>المستخدمون</h3><div id="admin-users"></div></div>
+        </div>
+        <div><h3>سجل الإدارة</h3><div id="admin-audit"></div></div>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="/static/manage.js"></script>
+</body>
+</html>

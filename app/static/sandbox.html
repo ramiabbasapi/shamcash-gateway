@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>بيئة الاختبار — ShamFlow Gateway</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <main class="content sandbox-page">
+    <header class="page-head">
+      <div>
+        <h1>بيئة Sandbox</h1>
+        <p>كل العناصر والنتائج هنا تجريبية ومعزولة عن بيانات الإنتاج.</p>
+      </div>
+      <div class="row-btns">
+        <button class="btn" type="button" id="theme-toggle">الوضع الداكن</button>
+        <button class="btn" type="button" id="language-toggle">English</button>
+        <a class="btn" href="/">العودة للوحة الرئيسية</a>
+      </div>
+    </header>
+    <div class="alert warn" role="note">
+      <span class="txt"><b>بيانات تجريبية</b> لا تتصل هذه البيئة بمحافظ حقيقية ولا تضيف أرصدة.</span>
+    </div>
+    <p id="status" class="form-error" role="status" aria-live="polite"></p>
+
+    <section class="grid g2">
+      <div class="card">
+        <div class="hd"><h2>مشروع تجريبي</h2></div>
+        <div class="bd">
+          <form id="create-project">
+            <div class="field"><label for="project-name">اسم المشروع</label><input class="input" id="project-name" name="name" required minlength="2" maxlength="80"></div>
+            <div class="field"><label for="project-type">النوع</label><select class="input" id="project-type" name="project_type"><option value="other">أخرى</option><option value="website">موقع</option><option value="store">متجر</option><option value="telegram_bot">بوت</option><option value="mobile_app">تطبيق</option></select></div>
+            <button class="btn primary" type="submit">إنشاء مشروع تجريبي</button>
+          </form>
+          <div class="field sandbox-project-select"><label for="projects">المشروع الحالي</label><select class="input" id="projects"></select></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><h2>محاكاة ربط المحفظة</h2><span class="badge warn">Sandbox</span></div>
+        <div class="bd">
+          <p class="muted">هذه العملية تُنشئ حالة ربط داخل Sandbox فقط.</p>
+          <div class="field"><label for="provider">المزوّد</label><select class="input" id="provider"><option value="shamcash">Sham Cash (تجريبي)</option><option value="syriatel_cash">Syriatel Cash (تجريبي)</option></select></div>
+          <button class="btn primary" type="button" id="link-wallet">محاكاة الربط</button>
+          <p id="wallet-state" class="small muted" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid g2">
+      <div class="card">
+        <div class="hd"><h2>مفاتيح Sandbox</h2></div>
+        <div class="bd">
+          <form id="create-key" class="actions-row">
+            <div class="field grow"><label for="key-label">اسم المفتاح</label><input class="input" id="key-label" name="label" minlength="2" maxlength="60" value="Sandbox key"></div>
+            <button class="btn primary" type="submit">إنشاء مفتاح تجريبي</button>
+          </form>
+          <div id="new-key" class="alert info" hidden></div>
+          <div id="keys"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><h2>محاكاة حوالة</h2></div>
+        <div class="bd">
+          <form id="create-transfer">
+            <div class="field"><label for="transaction-id">معرّف تجريبي فريد</label><input class="input ltr" id="transaction-id" name="transaction_id" required maxlength="120"></div>
+            <div class="grid g2">
+              <div class="field"><label for="amount">المبلغ المرصود</label><input class="input ltr" id="amount" name="amount" type="number" min="0" step="0.00000001" required></div>
+              <div class="field"><label for="expected-amount">المبلغ المتوقع</label><input class="input ltr" id="expected-amount" name="expected_amount" type="number" min="0" step="0.00000001"></div>
+            </div>
+            <div class="grid g2">
+              <div class="field"><label for="receiver">المستلم المرصود</label><input class="input" id="receiver" name="receiver" required maxlength="120"></div>
+              <div class="field"><label for="expected-receiver">المستلم المتوقع</label><input class="input" id="expected-receiver" name="expected_receiver" maxlength="120"></div>
+            </div>
+            <div class="grid g2">
+              <div class="field"><label for="confirmation">حالة التأكيد التجريبي</label><select class="input" id="confirmation" name="confirmed"><option value="true">مؤكد تجريبياً</option><option value="false">قيد الانتظار</option></select></div>
+              <div class="field"><label for="found">هل عُثر على العملية؟</label><select class="input" id="found" name="found"><option value="true">نعم</option><option value="false">لا</option></select></div>
+            </div>
+            <button class="btn primary" type="submit">اختبار المطابقة</button>
+          </form>
+          <div id="match-result" class="alert info" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid g2">
+      <div class="card">
+        <div class="hd"><h2>Webhook تجريبي</h2></div>
+        <div class="bd">
+          <form id="webhook-url">
+            <div class="field"><label for="webhook-address">عنوان استقبال Webhook</label><input class="input ltr" id="webhook-address" name="webhook_url" type="url" placeholder="https://example.com/webhook"></div>
+            <button class="btn" type="submit">حفظ عنوان Sandbox</button>
+          </form>
+          <div class="actions-row">
+            <button class="btn" type="button" id="webhook-secret">إنشاء سر تجريبي</button>
+            <button class="btn primary" type="button" id="webhook-test">إرسال حدث اختباري</button>
+          </div>
+          <div id="webhook-output" class="alert info" hidden></div>
+          <div id="deliveries"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><h2>سجل الحوالات التجريبية</h2><button class="btn sm" type="button" id="refresh">تحديث</button></div>
+        <div id="transfers" class="bd"></div>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="/static/sandbox.js"></script>
+</body>
+</html>
